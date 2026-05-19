@@ -1,0 +1,352 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages
+\usepackage[
+    ignoreheadfoot,
+    top=2 cm,
+    bottom=2 cm,
+    left=2 cm,
+    right=2 cm,
+    footskip=1.0 cm
+]{geometry}
+\usepackage{multicol}
+\usepackage[explicit]{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Sadman's CV},
+    pdfauthor={Md. Sadman Sakib},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage[default, type1]{sourcesanspro}
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small Md. Sadman Sakib - Page \thepage{} of \pageref*{LastPage}}
+}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{
+    \needspace{4\baselineskip}
+    \Large\color{primaryColor}
+}{
+}{
+}{
+    \textbf{#1}\hspace{0.15cm}\titlerule[0.8pt]\hspace{-0.1cm}
+}[]
+
+\titlespacing{\section}{-1pt}{0.3cm}{0.2cm}
+
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10cm,
+        parsep=0.10cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0.2cm}{0.2cm}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{1cm, \fill, 4.5cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\color{primaryColor}\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\newcommand{\placelastupdatedtext}{%
+  \AddToShipoutPictureFG*{%
+    \put(
+        \LenToUnit{\paperwidth-2cm-0.2cm+0.05cm},
+        \LenToUnit{\paperheight-1.0cm}
+    ){\vtop{{\null}\makebox[0pt][c]{%
+        \small\color{gray}\textit{}\hspace{\widthof{}}
+    }}}%
+  }%
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+
+\placelastupdatedtext
+
+\begin{header}
+    \fontsize{30pt}{30pt}
+    \textbf{Md. Sadman Sakib}
+
+    \vspace{0.3cm}
+
+    \normalsize
+    \mbox{{\footnotesize\faMapMarker*}\hspace*{0.13cm}Dhaka, Bangladesh}%
+    \kern 0.25cm%
+    \mbox{\hrefWithoutArrow{mailto:ssadman887@gmail.com}{{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}ssadman887@gmail.com}}%
+    \kern 0.25cm%
+    \mbox{\hrefWithoutArrow{tel:+880-1941342052}{{\footnotesize\faPhone*}\hspace*{0.13cm}+880-1941342052}}%
+    \kern 0.25cm%
+    \mbox{\hrefWithoutArrow{https://github.com/ssadman887}{{\footnotesize\faGithub}\hspace*{0.13cm}ssadman887}}%
+    \kern 0.25cm%
+    \mbox{\hrefWithoutArrow{https://www.linkedin.com/in/sadman-sakib-19094926a/}{{\footnotesize\faLinkedin}\hspace*{0.13cm}Md. Sadman Sakib}}%
+\end{header}
+
+
+
+\vspace{0.2cm}
+
+\section{Summary}
+\begin{onecolentry}
+Recent Computer Science graduate from the University of Dhaka with a strong passion for building practical AI/ML systems. I specialize in turning research ideas into production-ready solutions — designing robust pipelines for data processing, model training, inference, and deployment. My expertise spans computer vision, deep learning, and language intelligence. I have hands-on experience with transformer architectures, efficient fine-tuning (PEFT/LoRA), RAG systems, multimodal AI, and working with low-resource settings. I particularly enjoy solving real-world problems.
+\end{onecolentry}
+
+\vspace{0.2cm}
+
+
+
+
+
+\section{Education}
+
+\begin{threecolentry}{\textbf{B.Sc. in CSE}}{2022 – Present}
+    \textbf{University of Dhaka}, Bangladesh
+    \begin{highlights}
+        \item Department of Computer Science and Engineering
+        \item CGPA: 3.4 / 4.0
+    \end{highlights}   
+\end{threecolentry}
+
+\section{Projects}
+
+% Autonomea-net (2025 -- Present)
+\begin{twocolentry}{\href{https://www.autonomiaai.com/}{Link}}
+    \textbf{Autonomea-net} \textit{(2025 -- Present)}
+    \begin{highlights}
+        \item Founding member of autonomea-net
+        \item Focused on developing autonomous, and self-governing agentic AI solutions
+    \end{highlights}
+\end{twocolentry}
+
+% CSEDU (2025)
+\begin{twocolentry}{\href{https://github.com/CSEDU-Website}{GitHub} \,|\, \href{https://youtu.be/M_9si4qvXy0?si=j2QcfoCtTbEBr3pN}{YouTube}}
+    \textbf{CSEDU} \hspace{0.01cm} \textit{(2025)}
+    \begin{highlights}
+        \item Designed and developed the official web portal for DU CSE, serving students, faculty, and visitors with essential academic information
+        \item \textbf{Tools Used:} React.js, FastAPI, MySQL
+    \end{highlights}
+\end{twocolentry}
+
+% AIR-Optimus
+\begin{twocolentry}{\href{https://air-optimus.vercel.app/}{Live Demo}}
+    \textbf{AIR-Optimus} \textit{(2024 -- Ongoing)}
+    \begin{highlights}
+        \item AI-powered interactive research dashboard for literature exploration and knowledge visualization
+        \item Features timeline views, concept mapping, semantic search, and network visualizations
+        \item Built with Next.js, modern frontend technologies, and AI integration
+    \end{highlights}
+\end{twocolentry}
+
+% HealthBridgeBD (2024)
+\begin{twocolentry}{\href{https://github.com/HealthBridgeBD}{GitHub}}
+    \textbf{HealthBridgeBD} \textit{(2024)}
+    \begin{highlights}
+        \item Founding contributor to a health-tech platform bridging digital solutions for Bangladesh's hospital management challenges
+        \item \textbf{Tech stack:} Python, FastAPI, PostgreSQL, Docker, modern frontend frameworks
+    \end{highlights}
+\end{twocolentry}
+
+%%% SDL Game (2023)
+\begin{twocolentry}{\href{https://github.com/ssadman887/Drop-EveryDropCounts}{GitHub}}
+    \textbf{Drop-EveryDropCounts} \textit{(2023)}
+    \begin{highlights}
+        \item 2D survival \& resource management game built from scratch using SDL2 for xylem water challenge competition
+        \item \textbf{Tools used} C/C++, SDL2, SDL2\_image, SDL2\_mixer, SDL2\_ttf
+    \end{highlights}
+\end{twocolentry}
+
+% JavaFX project (2023)
+\begin{twocolentry}{\href{https://github.com/zisan23/Edusphere}{GitHub} \,|\, \href{https://youtu.be/dsHqA61Ueo4?si=kgU_nN5GMnC6PAMK}{YouTube}}
+    \textbf{Smart Classroom Management Software} \hspace{0.01cm} \textit{(2023)}
+    \begin{highlights}
+        \item Built a smart classroom management software that helps students to properly maintain their study in an organized manner.
+        % \item \textbf{Tools Used:} Java, JavaFX, MySQL, CSS, Scene Builder
+    \end{highlights}
+\end{twocolentry}
+
+% Android App (2023)
+\begin{twocolentry}{\href{https://github.com/zisan23/PastryTreat}{GitHub} \,|\, \href{https://youtu.be/g1tXK-q5V1A?si=eyAmEOGiMxd9u_Se}{YouTube}}
+    \textbf{PastryTreat} \hspace{0.01cm} \textit{(2023)}
+    \begin{highlights}
+        \item Comprehensive app connecting food lovers with restaurants for easy exploration, ordering, and delivery of food.
+        \item \textbf{Tools Used:} Java, Android, Firebase
+    \end{highlights}
+\end{twocolentry}
+
+
+
+
+%================ RESEARCH EXPERIENCE =================
+% \section{Research Experience}
+
+% \begin{onecolentry}
+% \textbf{BanglaMemeX: A Multimodal Framework for the Interpretation of Metaphorical Cultural Content in Low-Resource Languages} \hfill {Jan 2024- Present}
+% \begin{highlights}
+% \item Built a culturally grounded multimodal benchmark dataset
+% \item Improved interpretation robustness using deep learning techniques
+% \item built explanation-guided supervision
+% \end{highlights}
+% \end{onecolentry}
+
+% \vspace{0.2cm}
+
+% \begin{onecolentry}
+% \textbf{AIR-Optimus (Research Project)} \hfill {Jan 2024 - May 2024}
+% \begin{highlights}
+% \item Co-authored research on autonomous industrial optimization using Digital Twins, Generative AI, and Reinforcement Learning
+% \item Designed RL-based optimization pipeline for industrial simulations
+% \item Explored LLM-based adaptive decision systems
+% \end{highlights}
+% \end{onecolentry}
+
+% \vspace{0.2cm}
+
+% \begin{onecolentry}
+% \textbf{ASR for Bengali regional dialects} \hfill {Feb 2023}
+% \begin{highlights}
+% \item Built ASR system for Bengali regional dialects across 10 regions
+% \item Improved robustness using deep learning techniques
+% \item Ranked Top 8 out of 47 teams
+% \end{highlights}
+% \end{onecolentry}
+% \vspace{0.2cm}
+
+% \begin{onecolentry}
+% \textbf{Mutlilabel emotion detection research} \hfill {Feb 2024}
+% \begin{highlights}
+% \item Built BERT based systems for multilabel emotion detection in social media comments
+% \item Improved detection using deep learning techniques
+% \end{highlights}
+% \end{onecolentry}
+
+
+\section{Skills}
+
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=*, label={}]
+    \item \textbf{Languages:} Python, C, C++, Java, JavaScript
+    \item \textbf{ML/NLP:} PyTorch, Scikit-learn, Hugging Face
+    \item \textbf{Data Tools:} NumPY, Pandas, Matplotlib, Jupyter Notebook
+    \item \textbf{Frameworks:} FastAPI
+    \item \textbf{Databases:} MySQL
+    \item \textbf{Tools:} Git, Docker, VS Code, Linux, LaTeX, Keil
+    \item \textbf{Others:} Algorithms, Data Structures, ML Problem Solving
+
+\end{itemize}
+\end{multicols}
+%------------------------
+% ACHIEVEMENTS
+%------------------------
+\section{Achievements}
+
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{Top 8 in Bengali.AI-IUT Regional Speech Recognition Challenge} \hfill Apr 2024 \\
+              Placed 8th out of 47 teams in a competition focused on developing ASR systems for Bengali regional dialects. Contributed to improving transcription accuracy across ten distinct geographical regions.
+        
+        \item \textbf{Finalist in IEEE Generative AI Challenge 2025} \hfill 2025 \\
+              Advanced to the finals among global participants in the IEEE-sponsored Generative AI challenge, focusing on innovative applications of GenAI (e.g., industrial, ethical, or domain-specific use cases).
+        
+        \item \textbf{10th Place in Bengali.AI ASR Challenge} \hfill 2025 \\
+              Ranked 10th in a Bengali.AI-organized Automatic Speech Recognition competition, emphasizing robust handling of diverse Bengali speech data, dialects, or out-of-distribution audio.
+        
+        % \item \textbf{Top 10 at CUET CSE Fest — Political Meme Classification Challenge} \hfill Dec 2025 \\
+        % Developed a classification model to identify and categorize political memes using NLP and computer vision techniques.
+    \end{highlights}
+\end{onecolentry}
+
+%------------------------
+% TRAINING & SCHOOLS
+%------------------------
+\section{Academic Training}
+
+\begin{onecolentry}
+\begin{highlights}
+\item Machine Learning Specialization (2025) -- 3-course program by Google Deepmind
+\end{highlights}
+\end{onecolentry}
+\begin{onecolentry}
+\begin{highlights}
+\item Reinforcement Learning Specialization (2025) -- 4-course program by University of Alberta
+\end{highlights}
+\end{onecolentry}
+
+\section{Interests}
+\begin{onecolentry}
+    Artificial Intelligence, Machine Learning, Natural Language Processing, Reinforcement Learning, Data Science
+\end{onecolentry}
+
+\end{document}

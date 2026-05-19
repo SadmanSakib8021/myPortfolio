@@ -1,0 +1,286 @@
+\documentclass[10pt, letterpaper]{article}
+
+%================ PACKAGES =================
+\usepackage[
+    ignoreheadfoot,
+    top=2 cm,
+    bottom=2 cm,
+    left=2 cm,
+    right=2 cm
+]{geometry}
+
+\usepackage{multicol}
+\usepackage[explicit]{titlesec}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0,79,144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{paracol}
+\usepackage{changepage}
+\usepackage{ifthen}
+\usepackage[
+    colorlinks=true,
+    urlcolor=primaryColor,
+    linkcolor=primaryColor,
+    citecolor=primaryColor,
+    pdfborder={0 0 0}
+]{hyperref}
+\usepackage[default]{sourcesanspro}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+%================ SECTION STYLE =================
+\titleformat{\section}
+{\Large\color{primaryColor}}
+{}
+{0em}
+{\textbf{#1}\hspace{0.15cm}\titlerule[0.8pt]}
+
+%================ CUSTOM ENV =================
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0.2cm}{0.2cm}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[1]
+{
+    \onecolentry
+    \def\rightcolumn{#1}
+    \begin{paracol}{2}
+}
+{
+    \switchcolumn
+    \raggedleft \rightcolumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{highlights}{
+    \begin{itemize}[topsep=0.1cm,itemsep=0pt,leftmargin=0.4cm]
+}{
+    \end{itemize}
+}
+
+%================ HEADER =================
+\newcommand{\resumeHeader}{
+\begin{center}
+    {\fontsize{28pt}{28pt}\textbf{Md. Sadman Sakib}} \\[6pt]
+    \small
+    \faMapMarker* \ Dhaka, Bangladesh \quad | \quad
+    \href{mailto:ssadman887@gmail.com}{\faEnvelope \ ssadman887@gmail.com} \quad | \quad
+    \href{https://github.com/ssadman887}{\faGithub \ GitHub: ssadman887} \quad | \quad
+    \href{https://www.linkedin.com/in/sadman-sakib-19094926a/}{\faEnvelope \ LinkedIn} \quad | \quad
+    \href{https://scholar.google.com/citations?user=ZwPpoEAAAAAJ&hl=en}{\faEnvelope \ Google Scholar} \quad | \quad
+    \href{https://www.kaggle.com/mdsadmansakibmahib}{\faEnvelope \ Kaggle: mdsadmansakibmahib}
+\end{center}
+}
+
+\begin{document}
+
+\resumeHeader
+
+\vspace{0.3cm}
+
+%================ RESEARCH INTERESTS =================
+\section{Research Interests}
+\begin{onecolentry}
+Natural Language Processing, Large Language Models, Speech Recognition, Reinforcement Learning, Efficient Fine-Tuning of LLMs, Low-Resource Language Modeling, Computer vision application, Deep learning application
+\end{onecolentry}
+
+%================ EDUCATION =================
+\section{Education}
+
+\begin{onecolentry}
+\textbf{B.Sc. in Computer Science \& Engineering} \hfill 2022 -- 2026 \\
+University of Dhaka, Bangladesh
+
+%\begin{highlights}
+%\item CGPA: 3.34 / 4.00
+
+% \textbf{Relevant courses:}
+
+%     {\textbf{Computer Science:} Data Structures and Algorithms, Design and Analysis of Algorithms, Object Oriented Programming, Database Management Systems, Software Engineering, Operating Systems, Computer Networking, Artificial Intelligence, Data Mining and Warehousing, Parallel and Distributed Systems}
+
+%     {\textbf{Theory \& Mathematics:} Discrete Mathematics, Formal Language, Automata and Computability, Graph Theory, Linear Algebra, Probability and Statistics, Numerical Methods, Multivariable Calculus}
+
+%     {\textbf{Systems \& Hardware:} Digital Logic Design, Computer Architecture and Organization, Microprocessor and Microcontroller, Electronic Devices and Circuits, Introduction to Mechatronics}
+
+%     {\textbf{Networks \& Security:} Data and Telecommunication, Computer Networking, Computer Network and Security}
+
+%\end{highlights}
+\end{onecolentry}
+
+%================ RESEARCH EXPERIENCE =================
+\section{Research Experience}
+
+\begin{onecolentry}
+\textbf{BanglaMemeX: A Multimodal Framework for the Interpretation of Metaphorical Cultural Content in Low-Resource Languages} \hfill {Jan 2025 -- Present}
+\begin{highlights}
+    \item Built a culturally grounded multimodal benchmark dataset
+    \item Improved interpretation robustness using deep learning techniques
+    \item Implemented explanation-guided supervision
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.2cm}
+
+\begin{onecolentry}
+\textbf{Robust Prescription Data Extraction and Error Detection} \hfill {2025 -- Present}
+\begin{highlights}
+    \item Developing a robust system for extracting and validating information from medical prescriptions
+    \item Focused on identifying erroneous or inconsistent data to improve patient safety
+    \item Working with real-world noisy handwritten and printed prescription datasets
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.2cm}
+
+\begin{onecolentry}
+\textbf{Low-Light Facial Recognition System} \hfill {2025 -- Present}
+\begin{highlights}
+    \item Building a facial recognition model capable of performing reliably in low-light and challenging lighting conditions
+    \item Exploring image enhancement techniques combined with deep learning architectures
+    \item Aiming for high accuracy in real-world surveillance and security scenarios
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.2cm}
+
+\begin{onecolentry}
+\textbf{AIR-Optimus}  \hfill {Jan 2024 --}
+\begin{highlights}
+    \item Co-authored research on autonomous industrial optimization using Digital Twins, Generative AI, and Reinforcement Learning
+    \item Designed RL-based optimization pipeline for industrial simulations
+    \item Explored LLM-based adaptive decision systems
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.2cm}
+
+\begin{onecolentry}
+\textbf{Multilabel Emotion Detection in Social Media} \hfill {Feb 2024}
+\begin{highlights}
+    \item Built BERT-based systems for multilabel emotion detection in Bengali social media comments
+    \item Improved detection performance using deep learning techniques
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.2cm}
+
+\begin{onecolentry}
+\textbf{ASR for Bengali Regional Dialects} \hfill {Feb 2023}
+\begin{highlights}
+    \item Built an Automatic Speech Recognition system covering 10 regional dialects of Bangladesh
+    \item Improved robustness using deep learning techniques
+    \item Ranked Top 8 out of 47 teams
+\end{highlights}
+\end{onecolentry}
+%================ PUBLICATIONS =================
+\section{Publications}
+
+\begin{onecolentry}
+\begin{highlights}
+\item Sakib, S., et al. \textit{BanglaMemeX: A Multimodal Framework for the Interpretation of Metaphorical Cultural Content in Low-Resource Languages} (Under preparation)
+\end{highlights}
+\end{onecolentry}
+\begin{onecolentry}
+\begin{highlights}
+\item Faisal, S., et al. \textit{AIR-Optimus: Autonomous Industrial Optimization using Digital Twins, Generative AI, and Reinforcement Learning} (Under preparation)
+\end{highlights}
+\end{onecolentry}
+\begin{onecolentry}
+\begin{highlights}
+\item Sakib, S., et al. \textit{NLP-DU at SemEval-2025 Task 11: Analyzing Multi-label Emotion Detection} (published in 2025)
+\end{highlights}
+\end{onecolentry}
+
+%================ PROJECTS =================
+\section{Selected Projects}
+
+\begin{onecolentry}
+\textbf{Autonomia AI} \hfill {2025 - Present}
+\begin{highlights}
+\item Startup project on building autonomous multimodal AI agents
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.2cm}
+
+\begin{onecolentry}
+\textbf{HealthBridgeBD – Complete hospital management Platform} \hfill {2024}
+\begin{highlights}
+\item Built scalable and interactive management system for hospitals
+\end{highlights}
+\end{onecolentry}
+\vspace{0.2cm}
+
+\begin{onecolentry}
+\textbf{CSEDU} \hfill {2025}
+\begin{highlights}
+\item Built scalable and interactive management system for my dept website
+\end{highlights}
+\end{onecolentry}
+\begin{onecolentry}
+\textbf{Medicare} \hfill {2025}
+\begin{highlights}
+\item Built patient queuing system and autonomous service platform for a hospital
+\end{highlights}
+\end{onecolentry}
+
+%================ SKILLS =================
+\section{Technical Skills}
+
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=*, label={}]
+\item \textbf{Languages:} Python, C/C++, Java
+\item \textbf{ML:} PyTorch, Scikit-learn, Hugging Face
+\item \textbf{NLP:} Transformers, ASR, Text Classification
+\item \textbf{Data:} NumPy, Pandas, Matplotlib
+\item \textbf{Backend:} FastAPI, Spring Boot
+\item \textbf{Databases:} PostgreSQL, MySQL
+\item \textbf{Tools:} Git, Docker, Linux
+\end{itemize}
+\end{multicols}
+
+%================ TRAINING =================
+\section{Academic Training}
+
+\begin{onecolentry}
+\begin{highlights}
+\item Machine Learning Specialization (2025) -- 3-course program by Google Deepmind
+\end{highlights}
+\end{onecolentry}
+\begin{onecolentry}
+\begin{highlights}
+\item Reinforcement Learning Specialization (2025) -- 4-course program by University of Alberta
+\end{highlights}
+\end{onecolentry}
+
+%%%%%%%%extra curr%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Extra-Curricular Activities}
+
+\begin{onecolentry}
+\textbf{CUET CSE Fest — Political Meme Classification Challenge} \hfill Dec 2025 \\
+7th Place — Developed NLP-based classification model.
+
+\vspace{0.2cm}
+
+\textbf{Bengali.AI–IUT Regional Speech Recognition Challenge} \hfill Apr 2024 \\
+10th Place — Built ASR system for regional dialect recognition.
+
+\vspace{0.2cm}
+
+\textbf{CSEDU Intra-Department Debate Contest 2024} \hfill Nov 2024 \\
+Champion
+\end{onecolentry}
+%================ INTEREST =================
+\section{References}
+
+\begin{onecolentry}
+Md Fahim Arefin, Lecturer, Dept. of Computer Science and Engineering, University of Dhaka \\
+Email: \href{mailto:fahim@cse.du.ac.bd}{fahim@cse.du.ac.bd}
+\end{onecolentry}
+
+\end{document}

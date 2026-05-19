@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Sadman Sakib | AI/ML Engineer & Researcher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#38bdf8',   // Bright light blue/cyan for dark theme pop
+                        primaryDark: '#0284c7',
+                        bgDark: '#0f172a',     // Slate-900
+                        cardDark: '#1e293b',   // Slate-800
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 5s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+    </style>
+</head>
+<body class="bg-bgDark text-gray-300 font-sans antialiased selection:bg-primary selection:text-bgDark overflow-x-hidden">
+
+    <!-- Decorative background blurred gradients -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-primaryDark/20 blur-[120px] mix-blend-screen"></div>
+        <div class="absolute bottom-[10%] -right-[10%] w-[40%] h-[50%] rounded-full bg-purple-900/20 blur-[120px] mix-blend-screen"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-dark border-b border-slate-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 font-bold text-2xl tracking-tighter text-white flex items-center gap-2">
+                    <i class="fas fa-microchip text-primary"></i> MS.
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#about" class="hover:text-primary transition-colors">About</a>
+                    <a href="#experience" class="hover:text-primary transition-colors">Research</a>
+                    <a href="#projects" class="hover:text-primary transition-colors">Projects</a>
+                    <a href="#publications" class="hover:text-primary transition-colors">Publications</a>
+                    <a href="#skills" class="hover:text-primary transition-colors">Skills</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper to position above fixed background -->
+    <div class="relative z-10">
+
+        <!-- Hero Section -->
+        <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center min-h-screen">
+            <div class="md:w-2/3 pr-8 relative">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-primary text-sm font-semibold mb-6 shadow-[0_0_15px_rgba(56,189,248,0.15)] animate-float">
+                    <i class="fas fa-robot mr-2"></i> AI / ML Specialist
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-4 leading-tight">
+                    Hi, I'm <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-300 animate-gradient-x">
+                        Md. Sadman Sakib
+                    </span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-gray-400 mb-6 font-light border-l-4 border-primary pl-4">
+                    Engineer & Researcher
+                </h2>
+                <p class="text-lg text-gray-400 mb-10 max-w-2xl leading-relaxed">
+                    A Computer Science graduate from the University of Dhaka. I specialize in mapping complex research into scalable, production-ready AI solutions—focusing heavily on <span class="text-gray-200 font-medium">NLP, multimodal architectures,</span> and <span class="text-gray-200 font-medium">low-resource language modeling</span>.
+                </p>
+                <div class="flex flex-wrap gap-4 mb-10">
+                    <a href="mailto:ssadman887@gmail.com" class="bg-primary hover:bg-primaryDark text-slate-900 px-8 py-3.5 rounded-lg font-bold transition-all shadow-[0_0_20px_rgba(56,189,248,0.3)] hover:shadow-[0_0_25px_rgba(56,189,248,0.5)] flex items-center gap-2 transform hover:-translate-y-1">
+                        <i class="fas fa-envelope"></i> Let's Connect
+                    </a>
+                    <a href="#projects" class="border border-slate-600 hover:border-primary hover:text-primary text-gray-300 px-8 py-3.5 rounded-lg font-medium transition-all flex items-center gap-2 bg-slate-800/50 hover:bg-slate-800 transform hover:-translate-y-1">
+                        <i class="fas fa-terminal"></i> View Work
+                    </a>
+                </div>
+                <div class="flex space-x-6 text-2xl text-gray-500">
+                    <a href="https://github.com/ssadman887" target="_blank" class="hover:text-white hover:scale-110 transition-all"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/sadman-sakib-19094926a/" target="_blank" class="hover:text-[#0a66c2] hover:scale-110 transition-all"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://scholar.google.com/citations?user=ZwPpoEAAAAAJ&hl=en" target="_blank" class="hover:text-[#4285f4] hover:scale-110 transition-all"><i class="fas fa-graduation-cap"></i></a>
+                    <a href="https://www.kaggle.com/mdsadmansakibmahib" target="_blank" class="hover:text-[#20beff] hover:scale-110 transition-all"><i class="fab fa-kaggle"></i></a>
+                </div>
+            </div>
+            
+            <!-- Hero Decorative Element -->
+            <div class="md:w-1/3 mt-16 md:mt-0 hidden md:block">
+                <div class="relative w-72 h-72 mx-auto">
+                    <!-- Abstract glowing rings representing AI/tech -->
+                    <div class="absolute inset-0 rounded-full border-2 border-primary/30 animate-[spin_10s_linear_infinite]"></div>
+                    <div class="absolute inset-4 rounded-full border border-dashed border-cyan-400/50 animate-[spin_15s_linear_infinite_reverse]"></div>
+                    <div class="absolute inset-8 rounded-full border border-purple-500/30 animate-[spin_20s_linear_infinite]"></div>
+                    <div class="absolute inset-x-10 inset-y-10 bg-slate-800 rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(56,189,248,0.4)] overflow-hidden border-4 border-slate-900 z-10">
+                        <img src="photo_2026-05-19_13-06-00.jpg" alt="Md. Sadman Sakib" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 relative border-t border-slate-800/50 bg-slate-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-4 mb-12">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">Education & Focus</h2>
+                    <div class="h-1 flex-grow bg-gradient-to-r from-slate-700 to-transparent"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                    <div class="group h-full">
+                        <div class="bg-cardDark border border-slate-700 rounded-2xl p-8 hover:border-primary/50 transition-colors duration-300 h-full relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                                <i class="fas fa-university text-8xl text-primary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-6 text-white flex items-center gap-3">
+                                <span class="bg-primary/20 text-primary p-2 rounded-lg"><i class="fas fa-graduation-cap"></i></span>
+                                Academic Background
+                            </h3>
+                            <div class="relative z-10">
+                                <h4 class="font-bold text-lg text-primary">B.Sc. in Computer Science & Engineering</h4>
+                                <p class="text-gray-400 mt-1"><i class="fas fa-map-marker-alt text-slate-500 mr-2"></i>University of Dhaka, Bangladesh</p>
+                                <p class="text-sm text-slate-500 mt-1 mb-4">2022 - Present</p>
+                                <div class="inline-block bg-slate-900 border border-slate-700 px-4 py-2 rounded-md font-mono text-sm shadow-inner">
+                                    <span class="text-gray-400">CGPA:</span> <span class="text-primary font-bold">3.4 / 4.0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group h-full">
+                        <div class="bg-cardDark border border-slate-700 rounded-2xl p-8 hover:border-primary/50 transition-colors duration-300 h-full relative overflow-hidden">
+                            <h3 class="text-xl font-bold mb-6 text-white flex items-center gap-3">
+                                <span class="bg-purple-500/20 text-purple-400 p-2 rounded-lg"><i class="fas fa-lightbulb"></i></span>
+                                Core Interests
+                            </h3>
+                            <div class="flex flex-wrap gap-3 relative z-10">
+                                <span class="bg-slate-900 border border-slate-700 text-gray-300 px-4 py-2 rounded-lg text-sm font-medium hover:border-primary hover:text-primary transition-colors cursor-default shadow-sm"><i class="fas fa-language mr-2"></i>NLP</span>
+                                <span class="bg-slate-900 border border-slate-700 text-gray-300 px-4 py-2 rounded-lg text-sm font-medium hover:border-primary hover:text-primary transition-colors cursor-default shadow-sm"><i class="fas fa-brain mr-2"></i>Large Language Models</span>
+                                <span class="bg-slate-900 border border-slate-700 text-gray-300 px-4 py-2 rounded-lg text-sm font-medium hover:border-primary hover:text-primary transition-colors cursor-default shadow-sm"><i class="fas fa-microphone-alt mr-2"></i>Speech Recognition</span>
+                                <span class="bg-slate-900 border border-slate-700 text-gray-300 px-4 py-2 rounded-lg text-sm font-medium hover:border-primary hover:text-primary transition-colors cursor-default shadow-sm"><i class="fas fa-gamepad mr-2"></i>Reinforcement Learning</span>
+                                <span class="bg-slate-900 border border-slate-700 text-gray-300 px-4 py-2 rounded-lg text-sm font-medium hover:border-primary hover:text-primary transition-colors cursor-default shadow-sm"><i class="fas fa-eye mr-2"></i>Computer Vision</span>
+                                <span class="bg-slate-900 border border-slate-700 text-gray-300 px-4 py-2 rounded-lg text-sm font-medium hover:border-primary hover:text-primary transition-colors cursor-default shadow-sm"><i class="fas fa-globe-asia mr-2"></i>Low-Resource Modeling</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Research -->
+        <section id="experience" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-4 mb-12">
+                    <div class="h-1 w-12 bg-primary"></div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">Research & Experience</h2>
+                    <div class="h-1 flex-grow bg-gradient-to-r from-slate-800 to-transparent"></div>
+                </div>
+
+                <div class="relative border-l border-slate-700 ml-3 md:ml-6 space-y-12 pb-8">
+                    
+                    <!-- Exp 1 -->
+                    <div class="relative pl-8 md:pl-12">
+                        <div class="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-primary bg-bgDark"></div>
+                        <div class="bg-cardDark p-6 md:p-8 rounded-2xl border border-slate-700 hover:border-primary/40 transition-all hover:shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
+                            <div class="flex flex-col md:flex-row justify-between mb-4 items-start md:items-center gap-2">
+                                <h3 class="text-xl font-bold text-white leading-tight max-w-2xl">BanglaMemeX: Multimodal Framework for Metaphorical Cultural Content</h3>
+                                <span class="inline-block bg-primary/10 text-primary border border-primary/20 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap tracking-wide">Jan 2025 - Present</span>
+                            </div>
+                            <ul class="list-none text-gray-400 space-y-3 mt-4">
+                                <li class="flex items-start"><i class="fas fa-angle-right text-primary mt-1 mr-3 text-sm"></i> <span>Built a culturally grounded multimodal benchmark dataset for low-resource languages.</span></li>
+                                <li class="flex items-start"><i class="fas fa-angle-right text-primary mt-1 mr-3 text-sm"></i> <span>Improved interpretation robustness using advanced deep learning techniques.</span></li>
+                                <li class="flex items-start"><i class="fas fa-angle-right text-primary mt-1 mr-3 text-sm"></i> <span>Implemented explanation-guided supervision for enhanced model comprehension.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Exp 2 -->
+                    <div class="relative pl-8 md:pl-12">
+                        <div class="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-cyan-400 bg-bgDark"></div>
+                        <div class="bg-cardDark p-6 md:p-8 rounded-2xl border border-slate-700 hover:border-cyan-400/40 transition-all hover:shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
+                            <div class="flex flex-col md:flex-row justify-between mb-4 items-start md:items-center gap-2">
+                                <h3 class="text-xl font-bold text-white leading-tight max-w-2xl">Robust Prescription Data Extraction and Error Detection</h3>
+                                <span class="inline-block bg-slate-800 text-gray-300 border border-slate-600 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap tracking-wide">2025 - Present</span>
+                            </div>
+                            <ul class="list-none text-gray-400 space-y-3 mt-4">
+                                <li class="flex items-start"><i class="fas fa-angle-right text-cyan-400 mt-1 mr-3 text-sm"></i> <span>Developing a robust system for extracting and validating information from noisy handwritten medical prescriptions.</span></li>
+                                <li class="flex items-start"><i class="fas fa-angle-right text-cyan-400 mt-1 mr-3 text-sm"></i> <span>Focused on identifying erroneous or inconsistent data to dramatically improve clinical patient safety.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Exp 3 -->
+                    <div class="relative pl-8 md:pl-12">
+                        <div class="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-purple-400 bg-bgDark"></div>
+                        <div class="bg-cardDark p-6 md:p-8 rounded-2xl border border-slate-700 hover:border-purple-400/40 transition-all hover:shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
+                            <div class="flex flex-col md:flex-row justify-between mb-4 items-start md:items-center gap-2">
+                                <h3 class="text-xl font-bold text-white leading-tight max-w-2xl">AIR-Optimus: Autonomous Industrial Optimization</h3>
+                                <span class="inline-block bg-slate-800 text-gray-300 border border-slate-600 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap tracking-wide">Jan 2024 - Present</span>
+                            </div>
+                            <ul class="list-none text-gray-400 space-y-3 mt-4">
+                                <li class="flex items-start"><i class="fas fa-angle-right text-purple-400 mt-1 mr-3 text-sm"></i> <span>Co-authored research utilizing Digital Twins, Generative AI, and Reinforcement Learning.</span></li>
+                                <li class="flex items-start"><i class="fas fa-angle-right text-purple-400 mt-1 mr-3 text-sm"></i> <span>Designed an RL-based optimization pipeline for industrial simulations and LLM-based adaptive decision systems.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Exp 4 -->
+                    <div class="relative pl-8 md:pl-12">
+                        <div class="absolute -left-[9px] top-1 h-4 w-4 rounded-full border-2 border-slate-500 bg-bgDark"></div>
+                        <div class="bg-cardDark p-6 md:p-8 rounded-2xl border border-slate-700 hover:border-slate-500/40 transition-all hover:shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
+                            <div class="flex flex-col md:flex-row justify-between mb-4 items-start md:items-center gap-2">
+                                <h3 class="text-xl font-bold text-white leading-tight max-w-2xl">ASR for Bengali Regional Dialects</h3>
+                                <span class="inline-block bg-slate-800 text-gray-300 border border-slate-600 px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap tracking-wide">Feb 2023 - Apr 2024</span>
+                            </div>
+                            <ul class="list-none text-gray-400 space-y-3 mt-4">
+                                <li class="flex items-start"><i class="fas fa-angle-right text-slate-400 mt-1 mr-3 text-sm"></i> <span>Built an Automatic Speech Recognition system covering 10 distinct regional dialects of Bangladesh.</span></li>
+                                <li class="flex items-start"><i class="fas fa-angle-right text-slate-400 mt-1 mr-3 text-sm"></i> <span>Ranked Top 8 out of 47 teams regionally in the Bengali.AI-IUT Speech Recognition Challenge.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="py-24 bg-slate-900/50 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col items-center mb-16 text-center">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Selected Engineering Projects</h2>
+                    <p class="text-gray-400 max-w-2xl">Bridging the gap between conceptual ML research and robust, user-facing applications.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project 1 -->
+                    <div class="group bg-cardDark rounded-2xl overflow-hidden border border-slate-700 hover:border-primary transition-all duration-300 transform hover:-translate-y-2 hover:shadow-[0_15px_30px_-5px_rgba(56,189,248,0.15)] flex flex-col">
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-primary/10 p-3 rounded-lg text-primary">
+                                    <i class="fas fa-robot text-2xl"></i>
+                                </div>
+                                <a href="https://www.autonomiaai.com/" target="_blank" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5" title="Live Site">
+                                    <i class="fas fa-external-link-alt text-lg"></i> <span class="text-xs font-medium">Live Site</span>
+                                </a>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Autonomea-net</h3>
+                            <p class="text-gray-400 text-sm flex-grow mb-6">Founding member developing autonomous, self-governing agentic multimodal AI solutions. Spearheading next-gen agent behaviors.</p>
+                            <div class="flex gap-2 flex-wrap mt-auto">
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">AI Agents</span>
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">GenAI</span>
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">LLMs</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="group bg-cardDark rounded-2xl overflow-hidden border border-slate-700 hover:border-cyan-400 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-[0_15px_30px_-5px_rgba(34,211,238,0.15)] flex flex-col">
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-cyan-400/10 p-3 rounded-lg text-cyan-400">
+                                    <i class="fas fa-heartbeat text-2xl"></i>
+                                </div>
+                                <a href="https://github.com/HealthBridgeBD" target="_blank" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5" title="Source Code">
+                                    <i class="fab fa-github text-lg"></i> <span class="text-xs font-medium">GitHub</span>
+                                </a>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">HealthBridgeBD</h3>
+                            <p class="text-gray-400 text-sm flex-grow mb-6">Scalable health-tech platform and management system bridging digital solutions for modern hospitals in Bangladesh.</p>
+                            <div class="flex gap-2 flex-wrap mt-auto">
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">FastAPI</span>
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">PostgreSQL</span>
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">Docker</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="group bg-cardDark rounded-2xl overflow-hidden border border-slate-700 hover:border-purple-400 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-[0_15px_30px_-5px_rgba(192,132,252,0.15)] flex flex-col">
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-purple-400/10 p-3 rounded-lg text-purple-400">
+                                    <i class="fas fa-university text-2xl"></i>
+                                </div>
+                                <div class="flex gap-4">
+                                    <a href="https://youtu.be/M_9si4qvXy0?si=j2QcfoCtTbEBr3pN" target="_blank" class="text-slate-400 hover:text-red-500 transition-colors flex items-center gap-1.5" title="Demo Video">
+                                        <i class="fab fa-youtube text-lg"></i> <span class="text-xs font-medium">YouTube</span>
+                                    </a>
+                                    <a href="https://github.com/CSEDU-Website" target="_blank" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5" title="Source Code">
+                                        <i class="fab fa-github text-lg"></i> <span class="text-xs font-medium">GitHub</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">CSEDU Official Portal</h3>
+                            <p class="text-gray-400 text-sm flex-grow mb-6">Designed and developed the official, robust web portal for the DU CSE department, fulfilling complex administrative needs.</p>
+                            <div class="flex gap-2 flex-wrap mt-auto">
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">React.js</span>
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">FastAPI</span>
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 (Game) -->
+                    <div class="group bg-cardDark rounded-2xl overflow-hidden border border-slate-700 hover:border-green-400 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-[0_15px_30px_-5px_rgba(74,222,128,0.15)] flex flex-col">
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-green-400/10 p-3 rounded-lg text-green-400">
+                                    <i class="fas fa-gamepad text-2xl"></i>
+                                </div>
+                                <a href="https://github.com/ssadman887/Drop-EveryDropCounts" target="_blank" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5" title="Source Code">
+                                    <i class="fab fa-github text-lg"></i> <span class="text-xs font-medium">GitHub</span>
+                                </a>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Drop-EveryDropCounts</h3>
+                            <p class="text-gray-400 text-sm flex-grow mb-6">A 2D survival/resource systems game built natively from scratch for the Xylem water challenge.</p>
+                            <div class="flex gap-2 flex-wrap mt-auto">
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">C / C++</span>
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">SDL2 Engine</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="group bg-cardDark rounded-2xl overflow-hidden border border-slate-700 hover:border-orange-400 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-[0_15px_30px_-5px_rgba(251,146,60,0.15)] flex flex-col">
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-orange-400/10 p-3 rounded-lg text-orange-400">
+                                    <i class="fas fa-chalkboard-teacher text-2xl"></i>
+                                </div>
+                                <div class="flex gap-4">
+                                    <a href="https://youtu.be/dsHqA61Ueo4?si=kgU_nN5GMnC6PAMK" target="_blank" class="text-slate-400 hover:text-red-500 transition-colors flex items-center gap-1.5" title="Demo Video">
+                                        <i class="fab fa-youtube text-lg"></i> <span class="text-xs font-medium">YouTube</span>
+                                    </a>
+                                    <a href="https://github.com/zisan23/Edusphere" target="_blank" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5" title="Source Code">
+                                        <i class="fab fa-github text-lg"></i> <span class="text-xs font-medium">GitHub</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Edusphere</h3>
+                            <p class="text-gray-400 text-sm flex-grow mb-6">A smart desktop classroom management software designed for precise study organization.</p>
+                            <div class="flex gap-2 flex-wrap mt-auto">
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">JavaFX</span>
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="group bg-cardDark rounded-2xl overflow-hidden border border-slate-700 hover:border-pink-400 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-[0_15px_30px_-5px_rgba(244,114,182,0.15)] flex flex-col">
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-pink-400/10 p-3 rounded-lg text-pink-400">
+                                    <i class="fas fa-mobile-alt text-2xl"></i>
+                                </div>
+                                <div class="flex gap-4">
+                                    <a href="https://youtu.be/g1tXK-q5V1A?si=eyAmEOGiMxd9u_Se" target="_blank" class="text-slate-400 hover:text-red-500 transition-colors flex items-center gap-1.5" title="Demo Video">
+                                        <i class="fab fa-youtube text-lg"></i> <span class="text-xs font-medium">YouTube</span>
+                                    </a>
+                                    <a href="https://github.com/zisan23/PastryTreat" target="_blank" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5" title="Source Code">
+                                        <i class="fab fa-github text-lg"></i> <span class="text-xs font-medium">GitHub</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">PastryTreat App</h3>
+                            <p class="text-gray-400 text-sm flex-grow mb-6">Full-fledged mobile application seamlessly connecting food lovers with cloud restaurant setups.</p>
+                            <div class="flex gap-2 flex-wrap mt-auto">
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">Java (Android)</span>
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">Firebase</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 7 (AIR-Optimus) -->
+                    <div class="group bg-cardDark rounded-2xl overflow-hidden border border-slate-700 hover:border-indigo-400 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-[0_15px_30px_-5px_rgba(129,140,248,0.15)] flex flex-col">
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="bg-indigo-400/10 p-3 rounded-lg text-indigo-400">
+                                    <i class="fas fa-project-diagram text-2xl"></i>
+                                </div>
+                                <a href="https://air-optimus.vercel.app/" target="_blank" class="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5" title="Live Demo">
+                                    <i class="fas fa-external-link-alt text-lg"></i> <span class="text-xs font-medium">Live Demo</span>
+                                </a>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">AIR-Optimus</h3>
+                            <p class="text-gray-400 text-sm flex-grow mb-6">AI-powered interactive research dashboard for literature exploration, featuring timeline views, semantic search, and complex network visualizations.</p>
+                            <div class="flex gap-2 flex-wrap mt-auto">
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">Next.js</span>
+                                <span class="text-xs bg-slate-900 border border-slate-700 text-gray-300 px-2 py-1 rounded">GenAI Integration</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Publications -->
+        <section id="publications" class="py-24 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-4 mb-12">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">Publications</h2>
+                    <div class="h-1 flex-grow bg-gradient-to-r from-slate-700 to-transparent"></div>
+                </div>
+                
+                <div class="bg-cardDark p-8 md:p-10 rounded-2xl border border-slate-700 shadow-xl">
+                    <ul class="space-y-8">
+                        
+                        <li class="flex items-start group">
+                            <div class="bg-slate-800 p-3 rounded-lg border border-slate-600 mt-1 mr-5 group-hover:border-primary transition-colors">
+                                <i class="fas fa-book-open text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-lg font-bold text-gray-200 leading-snug">
+                                    "NLP-DU at SemEval-2025 Task 11: Analyzing Multi-label Emotion Detection"
+                                </p>
+                                <p class="text-gray-400 mt-1">Sakib, S., et al.</p>
+                                <div class="mt-2 inline-block bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded text-xs font-semibold">Published 2025</div>
+                            </div>
+                        </li>
+
+                        <li class="flex items-start group">
+                            <div class="bg-slate-800 p-3 rounded-lg border border-slate-600 mt-1 mr-5 group-hover:border-slate-400 transition-colors">
+                                <i class="fas fa-pen-nib text-slate-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-lg font-bold text-gray-200 leading-snug">
+                                    "BanglaMemeX: A Multimodal Framework for the Interpretation of Metaphorical Cultural Content in Low-Resource Languages"
+                                </p>
+                                <p class="text-gray-400 mt-1">Sakib, S., et al.</p>
+                                <div class="mt-2 inline-block bg-slate-800 text-slate-400 border border-slate-600 px-2 py-0.5 rounded text-xs font-semibold">Under Preparation</div>
+                            </div>
+                        </li>
+
+                        <li class="flex items-start group">
+                            <div class="bg-slate-800 p-3 rounded-lg border border-slate-600 mt-1 mr-5 group-hover:border-slate-400 transition-colors">
+                                <i class="fas fa-pen-nib text-slate-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-lg font-bold text-gray-200 leading-snug">
+                                    "AIR-Optimus: Autonomous Industrial Optimization using Digital Twins, Generative AI, and Reinforcement Learning"
+                                </p>
+                                <p class="text-gray-400 mt-1">Faisal, S., et al.</p>
+                                <div class="mt-2 inline-block bg-slate-800 text-slate-400 border border-slate-600 px-2 py-0.5 rounded text-xs font-semibold">Under Preparation</div>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="py-24 bg-slate-900/50 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Technical Arsenal</h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Tools and robust frameworks I use to bring architectural concepts into reality.</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Tech Block 1 -->
+                    <div class="bg-cardDark p-8 rounded-2xl text-center border border-slate-700 hover:bg-slate-800 transition-colors">
+                        <div class="h-16 w-16 mx-auto bg-slate-800 rounded-full flex items-center justify-center border border-slate-600 mb-4 shadow-inner">
+                            <i class="fas fa-code text-3xl text-cyan-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Languages</h3>
+                        <p class="text-sm text-gray-400">Python, C/C++, Java, JavaScript</p>
+                    </div>
+
+                    <!-- Tech Block 2 -->
+                    <div class="bg-cardDark p-8 rounded-2xl text-center border border-slate-700 hover:bg-slate-800 transition-colors">
+                        <div class="h-16 w-16 mx-auto bg-slate-800 rounded-full flex items-center justify-center border border-slate-600 mb-4 shadow-inner">
+                            <i class="fas fa-brain text-3xl text-purple-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white mb-2 text-lg">ML / AI</h3>
+                        <p class="text-sm text-gray-400">PyTorch, Transformers, Scikit-learn</p>
+                    </div>
+
+                    <!-- Tech Block 3 -->
+                    <div class="bg-cardDark p-8 rounded-2xl text-center border border-slate-700 hover:bg-slate-800 transition-colors">
+                        <div class="h-16 w-16 mx-auto bg-slate-800 rounded-full flex items-center justify-center border border-slate-600 mb-4 shadow-inner">
+                            <i class="fas fa-server text-3xl text-green-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Backend Setup</h3>
+                        <p class="text-sm text-gray-400">FastAPI, Spring Boot, MySQL, PostgreSQL</p>
+                    </div>
+
+                    <!-- Tech Block 4 -->
+                    <div class="bg-cardDark p-8 rounded-2xl text-center border border-slate-700 hover:bg-slate-800 transition-colors">
+                        <div class="h-16 w-16 mx-auto bg-slate-800 rounded-full flex items-center justify-center border border-slate-600 mb-4 shadow-inner">
+                            <i class="fas fa-toolbox text-3xl text-orange-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white mb-2 text-lg">Tools & Ops</h3>
+                        <p class="text-sm text-gray-400">Docker, Linux, Git, LaTeX, Jupyter</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="py-24 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-4 mb-12">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white">Honors & Achievements</h2>
+                    <div class="h-1 flex-grow bg-gradient-to-r from-slate-700 to-transparent"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 relative z-10">
+                    <div class="bg-cardDark p-6 rounded-2xl border border-slate-700 flex items-start gap-4 hover:border-primary/50 transition-colors">
+                        <div class="text-primary mt-1 text-2xl"><i class="fas fa-trophy"></i></div>
+                        <div>
+                            <h3 class="font-bold text-white text-lg">Finalist: IEEE GenAI Challenge '25</h3>
+                            <p class="text-gray-400 text-sm mt-2">Advanced to the global finals for innovative domain-specific applications of Generative Artificial Intelligence.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-cardDark p-6 rounded-2xl border border-slate-700 flex items-start gap-4 hover:border-cyan-400/50 transition-colors">
+                        <div class="text-cyan-400 mt-1 text-2xl"><i class="fas fa-medal"></i></div>
+                        <div>
+                            <h3 class="font-bold text-white text-lg">Top 8: Bengali.AI-IUT Regionals</h3>
+                            <p class="text-gray-400 text-sm mt-2">Placed highly among 47 teams in an aggressive challenge focusing on regional Automatic Speech Recognition accuracy.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-cardDark p-6 rounded-2xl border border-slate-700 flex items-start gap-4 hover:border-purple-400/50 transition-colors">
+                        <div class="text-purple-400 mt-1 text-2xl"><i class="fas fa-award"></i></div>
+                        <div>
+                            <h3 class="font-bold text-white text-lg">10th Place: Bengali.AI ASR Challenge</h3>
+                            <p class="text-gray-400 text-sm mt-2">Ranked 10th emphasizing robust system handling of diverse dialect speech datasets for out-of-distribution audio.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-cardDark p-6 rounded-2xl border border-slate-700 flex items-start gap-4 hover:border-green-400/50 transition-colors">
+                        <div class="text-green-400 mt-1 text-2xl"><i class="fas fa-star"></i></div>
+                        <div>
+                            <h3 class="font-bold text-white text-lg">Champion: CSEDU Debate Contest</h3>
+                            <p class="text-gray-400 text-sm mt-2">Won the Departmental Debate Contest displaying sharp critical thinking and communication skills (Nov 2024).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-[#0b1120] text-white py-16 border-t border-slate-800">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-extrabold mb-6">Ready to Build the Future?</h2>
+                <p class="text-gray-400 mb-10 text-lg">Whether it's discussing bleeding-edge LLM research, scaling data architectures, or teaming up on the next big AI project — my inbox is open.</p>
+                <div class="flex flex-wrap justify-center gap-6 mb-12">
+                    <a href="mailto:ssadman887@gmail.com" class="h-14 w-14 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-xl hover:bg-primary hover:border-primary hover:text-bgDark transition-all duration-300 transform hover:-translate-y-1"><i class="fas fa-envelope"></i></a>
+                    <a href="https://github.com/ssadman887" class="h-14 w-14 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-xl hover:bg-white hover:border-white hover:text-black transition-all duration-300 transform hover:-translate-y-1"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/sadman-sakib-19094926a/" class="h-14 w-14 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-xl hover:bg-[#0a66c2] hover:border-[#0a66c2] hover:text-white transition-all duration-300 transform hover:-translate-y-1"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://scholar.google.com/citations?user=ZwPpoEAAAAAJ&hl=en" class="h-14 w-14 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-xl hover:bg-[#4285f4] hover:border-[#4285f4] hover:text-white transition-all duration-300 transform hover:-translate-y-1"><i class="fas fa-graduation-cap"></i></a>
+                </div>
+                <div class="text-gray-500 text-sm font-medium tracking-wide">
+                    &copy; 2026 Md. Sadman Sakib. Engineered with Precision.
+                </div>
+            </div>
+        </footer>
+
+    </div>
+</body>
+</html>
